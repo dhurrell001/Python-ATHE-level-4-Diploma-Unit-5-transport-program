@@ -1,0 +1,2 @@
+def DisplayStation:
+    print("hi")
