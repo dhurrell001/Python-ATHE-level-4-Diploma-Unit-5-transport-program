@@ -60,6 +60,28 @@ def GetEndZone():
             print("Invalid choice. Please enter 1,2 or 3.")
 
 
+def GetTickets(ticket_type):
+    while True:
+        try:
+            tickets = int(
+                input(f"Enter the number of {ticket_type} tickets: "))
+            if tickets >= 0 and tickets <= 50:
+                return tickets
+            else:
+                print("Please enter a number between 0 and 50.")
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+
+def GatherRequiredTickets():
+    child_tickets = GetTickets("child")
+    adult_tickets = GetTickets("adult")
+    senior_tickets = GetTickets("senior")
+    student_tickets = GetTickets("student")
+    return (child_tickets, adult_tickets, senior_tickets, student_tickets)
+
+
 ClearConsole()
 DisplayStation()
-GetStartZone()
+# GetStartZone()
+GatherRequiredTickets()
