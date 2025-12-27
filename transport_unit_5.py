@@ -259,39 +259,68 @@ def display_ticket_voucher(
     print("=" * 40 + "\n")
 
 
-clear_console()
-display_station()
-# Get start and end zones
-start_zone = get_start_zone()
-end_zone = get_end_zone()
+def check_continue():
+    while True:
+        choice = (
+            input("Would you like to make another purchase? (y/n): ").strip().lower()
+        )
+        if choice in ["y", "n"]:
+            return choice == "y"
+        else:
+            print("Invalid input. Please enter 'y' for yes or 'n' for no.")
 
-# Get tickets required
-(child_tickets, adult_tickets, senior_tickets, student_tickets) = select_ticket_menu()
 
-# Calculate ticket prices
-(
-    total_child_price,
-    total_adult_price,
-    total_senior_price,
-    total_student_price,
-    total_price,
-    zones_travelled,
-) = calculate_ticket_price(
-    start_zone, end_zone, child_tickets, adult_tickets, senior_tickets, student_tickets
-)
+def main():
+    while True:
+        # Main program flow
+        clear_console()
+        display_station()
+        # Get start and end zones
+        start_zone = get_start_zone()
+        end_zone = get_end_zone()
 
-# Display ticket voucher
-display_ticket_voucher(
-    start_zone,
-    end_zone,
-    child_tickets,
-    adult_tickets,
-    senior_tickets,
-    student_tickets,
-    total_child_price,
-    total_adult_price,
-    total_senior_price,
-    total_student_price,
-    total_price,
-    zones_travelled,
-)
+        # Get tickets required
+        (child_tickets, adult_tickets, senior_tickets, student_tickets) = (
+            select_ticket_menu()
+        )
+
+        # Calculate ticket prices
+        (
+            total_child_price,
+            total_adult_price,
+            total_senior_price,
+            total_student_price,
+            total_price,
+            zones_travelled,
+        ) = calculate_ticket_price(
+            start_zone,
+            end_zone,
+            child_tickets,
+            adult_tickets,
+            senior_tickets,
+            student_tickets,
+        )
+
+        # Display ticket voucher
+        display_ticket_voucher(
+            start_zone,
+            end_zone,
+            child_tickets,
+            adult_tickets,
+            senior_tickets,
+            student_tickets,
+            total_child_price,
+            total_adult_price,
+            total_senior_price,
+            total_student_price,
+            total_price,
+            zones_travelled,
+        )
+        continue_choice = check_continue()
+        if not continue_choice:
+            print("Thank you for using the ticketing system. Goodbye!")
+            break
+
+
+if __name__ == "__main__":
+    main()
