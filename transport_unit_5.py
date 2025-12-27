@@ -1,27 +1,36 @@
 import os
 
 
-def ClearConsole():
+def clear_console():
+    # Clear the console based on the operating system.
     os.system("cls" if os.name == "nt" else "clear")
 
 
-def DisplayStation():
+def display_station():
+    # Display sorted list of stations in each zone in table format.
     header = ["Centrala Zone", "Midtown Zone", "Downtown Zone"]
     central_zone_stations = ["Yaen", "Rede", "Bylyn", "Jaund",
-                             "Centrala", "Frestin", "Soth", "Tallen", "Ninia", "Lomil"]
+                             "Centrala", "Frestin", "Soth", "Tallen", "Ninia"
+                             , "Lomil"]
     midtown_zone_stations = ["Quthiel", "Wicyt", "Riladia", "Oloadus", "Riclya",
                              "Sylas", "Agralle", "Garion", "Docia", "Stonyam", "Obelyn", "Ralith"]
     downtown_zone_stations = ["Zord", "Perinad", "Keivia", "Erean", "Brunad", "Elyot",
                               "Adohad", "Marend", "Ryall", "Ederif", "Pryn", "Holmer", "Vertwall", "Ruril"]
+
+    # Sort the station lists.
     central_zone_stations.sort()
-    midtown_zone_stations.sort()
+    midtown_zone_stations.sort()  
     downtown_zone_stations.sort()
 
     print(header[0].ljust(15) + "|  " +
           (header[1].ljust(15))+"|  "+(header[2].ljust(20)))
     print("-" * 50)
     find_longest_station_list = max(len(central_zone_stations),
-                                    len(midtown_zone_stations), len(downtown_zone_stations))
+                                    len(midtown_zone_stations), 
+                                    len(downtown_zone_stations))
+
+    # Loop through the longest list and print stations side by side.
+    # If a list is shorter, print empty strings for missing stations.
     for num in range(find_longest_station_list):
         central_list = central_zone_stations[num] if num < len(
             central_zone_stations) else ""
@@ -34,7 +43,8 @@ def DisplayStation():
     print("-" * 50)
 
 
-def GetStartZone():
+def get_start_zone():
+    # Prompt user to select starting zone. Validate input. Return selected zone.
     zones = [(1, "Centrala Zone"), (2, "Midtown Zone"), (3, "Downtown Zone")]
     print("Select your starting zone:")
     for zone in zones:
@@ -42,31 +52,34 @@ def GetStartZone():
     while True:
         selected_zone = input("Please select (1,2,3): ")
         if selected_zone in ['1', '2', '3']:
-            return selected_zone
+            return int(selected_zone)
         else:
             print("Invalid choice. Please enter 1,2 or 3.")
 
 
-def GetEndZone():
-    zones = [(1, "Cental Zone"), (2, "Midtown Zone"), (3, "Downtown Zone")]
+def get_end_zone():
+    # Prompt user to select destination zone. Validate input. Return selected zone.
+    zones = [(1, "Centrala Zone"), (2, "Midtown Zone"), (3, "Downtown Zone")]
     print("Select your destination zone:")
     for zone in zones:
         print(f"{zone[0]}:  {zone[1]}")
     while True:
         selected_zone = input("Please select (1,2,3): ")
         if selected_zone in ['1', '2', '3']:
-            return selected_zone
+            return int(selected_zone)
         else:
             print("Invalid choice. Please enter 1,2 or 3.")
 
 
-def GetTickets(ticket_type):
+def get_tickets(ticket_type):
+    # Prompt user for number of tickets of a given type. Validate input.
+    # Assumption: max 50 tickets of each type. Return number of tickets.
     while True:
         try:
             tickets = int(
                 input(f"Enter the number of {ticket_type} tickets: "))
             if tickets >= 0 and tickets <= 50:
-                return tickets
+                return int(tickets)
             else:
                 print("Please enter a number between 0 and 50.")
         except ValueError:
@@ -81,7 +94,63 @@ def GatherRequiredTickets():
     return (child_tickets, adult_tickets, senior_tickets, student_tickets)
 
 
-ClearConsole()
-DisplayStation()
+def select_ticket_menu():
+    # Allow user to select ticket types and quantities. Loop until they choose to continue.
+    # Return the quantities of each ticket type.
+    ticket_options = [(1, "Child"), (2, "Adult"),
+                      (3, "Senior"), (4, "Student"), (5, "Continue")]
+    child_tickets = 0
+    adult_tickets = 0
+    senior_tickets = 0
+    student_tickets = 0
+
+    print("Select ticket type to purchase:")
+    for option in ticket_options:
+        print(f"{option[0]}:  {option[1]}")
+    while True:
+        selected_option = input("Please select (1,2,3,4 or 5): ")
+        if selected_option not in ['1', '2', '3', '4', '5']:  # valid input options
+            print("Invalid choice. Please enter 1,2,3,4 or 5.")
+        else:
+
+            if selected_option == "1":
+                child_tickets = get_tickets("child")
+                print("Please select another ticket type or continue.")
+            elif selected_option == "2":
+                adult_tickets = get_tickets("adult")
+            elif selected_option == "3":
+                senior_tickets = get_tickets("senior")
+            elif selected_option == "4":
+                student_tickets = get_tickets("student")
+            elif selected_option == "5":
+                break
+
+    return (child_tickets, adult_tickets, senior_tickets, student_tickets)
+
+def calculate_ticket_price(start_zone, end_zone, child_tickets, adult_tickets, 
+                           senior_tickets, student_tickets):
+    #  function to calculate ticket price per type based on zones and ticket quantities and
+    #calculate total price. Return individual and total prices and zones travelled.
+    adult_price = 2105 #per zone
+    child_price = 1410 #per zone
+    senior_price = 1025 #per zone
+    student_price = 1750 #per zone
+    zones_travelled = abs(end_zone - start_zone) + 1
+
+    total_child_price = child_tickets * child_price * zones_travelled
+    total_adult_price = adult_tickets * adult_price * zones_travelled
+    total_senior_price = senior_tickets * senior_price * zones_travelled
+    total_student_price = student_tickets * student_price * zones_travelled
+    total_price = total_child_price + total_adult_price + total_senior_price + total_student_price
+   
+    return (total_child_price, total_adult_price, total_senior_price, total_student_price, 
+            total_price, zones_travelled)
+
+clear_console()
+display_station()
 # GetStartZone()
-GatherRequiredTickets()
+# GatherRequiredTickets()
+start_zone = get_start_zone()
+end_zone = get_end_zone()
+child,adult,senior,student = select_ticket_menu()
+print(f"Child: {child}, Adult: {adult}, Senior: {senior}, Student: {student}")
