@@ -64,7 +64,7 @@ def get_end_zone():
     for zone in zones:
         print(f"{zone[0]}:  {zone[1]}")
     while True:
-        selected_zone = input("Please select (1,2,3): ")
+        selected_zone = input("Please select (1,2,3): ").strip()
         if selected_zone in ['1', '2', '3']:
             return int(selected_zone)
         else:
@@ -77,7 +77,7 @@ def get_tickets(ticket_type):
     while True:
         try:
             tickets = int(
-                input(f"Enter the number of {ticket_type} tickets: "))
+                input(f"Enter the number of {ticket_type} tickets: ")).strip()
             if tickets >= 0 and tickets <= 50:
                 return int(tickets)
             else:
@@ -86,12 +86,7 @@ def get_tickets(ticket_type):
             print("Invalid input. Please enter a number.")
 
 
-def GatherRequiredTickets():
-    child_tickets = GetTickets("child")
-    adult_tickets = GetTickets("adult")
-    senior_tickets = GetTickets("senior")
-    student_tickets = GetTickets("student")
-    return (child_tickets, adult_tickets, senior_tickets, student_tickets)
+
 
 
 def select_ticket_menu():
@@ -104,11 +99,11 @@ def select_ticket_menu():
     senior_tickets = 0
     student_tickets = 0
 
-    print("Select ticket type to purchase:")
+    print("Select ticket type to purchase:") 
     for option in ticket_options:
         print(f"{option[0]}:  {option[1]}")
     while True:
-        selected_option = input("Please select (1,2,3,4 or 5): ")
+        selected_option = input("Please select (1,2,3,4 or 5): ").strip()
         if selected_option not in ['1', '2', '3', '4', '5']:  # valid input options
             print("Invalid choice. Please enter 1,2,3,4 or 5.")
         else:
@@ -123,7 +118,10 @@ def select_ticket_menu():
             elif selected_option == "4":
                 student_tickets = get_tickets("student")
             elif selected_option == "5":
-                break
+                if (child_tickets + adult_tickets + senior_tickets + student_tickets) == 0:
+                    print("You must select at least one ticket before continuing.")
+                else:
+                    break
 
     return (child_tickets, adult_tickets, senior_tickets, student_tickets)
 
