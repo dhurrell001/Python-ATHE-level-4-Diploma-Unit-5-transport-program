@@ -1,4 +1,5 @@
 import os
+from datetime import datetime
 
 
 def clear_console():
@@ -141,8 +142,8 @@ def select_ticket_menu():
     # Allow user to select ticket types and quantities. Loop until they choose to continue.
     # Return the quantities of each ticket type.
     ticket_options = [
-        (1, "Child"),
-        (2, "Adult"),
+        (1, "Adult"),
+        (2, "Child"),
         (3, "Senior"),
         (4, "Student"),
         (5, "Continue"),
@@ -158,22 +159,22 @@ def select_ticket_menu():
         print(f"{option[0]}:  {option[1]}")
     while True:
         selected_option = input("Please select (1,2,3,4 or 5): ").strip()
-        if selected_option not in ["1", "2", "3", "4", "5"]:  # valid input options
+        if selected_option not in ["1", "2", "3", "4", "5"]:
             print("Invalid choice. Please enter 1,2,3,4 or 5.")
         else:
 
             if selected_option == "1":
-                child_tickets = get_tickets("child")
-                print("Please select another ticket type or continue.")
-            elif selected_option == "2":
                 adult_tickets = get_tickets("adult")
-                print("Please select another ticket type or continue.")
+            # print("Please select another ticket type or press 5 to continue.")
+            elif selected_option == "2":
+                child_tickets = get_tickets("child")
+            # print("Please select another ticket type or press 5 to continue.")
             elif selected_option == "3":
                 senior_tickets = get_tickets("senior")
-                print("Please select another ticket type or continue.")
+            # print("Please select another ticket type or press 5 to continue.")
             elif selected_option == "4":
                 student_tickets = get_tickets("student")
-                print("Please select another ticket type or continue.")
+            # print("Please select another ticket type or press 5 to continue.")
             elif selected_option == "5":
                 if (
                     child_tickets + adult_tickets + senior_tickets + student_tickets
@@ -181,6 +182,7 @@ def select_ticket_menu():
                     print("You must select at least one ticket before continuing.")
                 else:
                     break
+        print("Please select another ticket type or press 5 to continue.")
 
     return (child_tickets, adult_tickets, senior_tickets, student_tickets)
 
@@ -216,7 +218,7 @@ def calculate_ticket_price(
 
 def display_ticket_prices():
     print("\n" + "=" * 30)
-    print("TICKET PRICES PER ZONE\n")
+    print("TICKET PRICES PER ZONE IN CENT\n")
     print("Adult: 2105   Child: 1410")
     print("Senior: 1025  Student: 1750")
     print("=" * 30 + "\n")
@@ -238,19 +240,22 @@ def display_ticket_voucher(
 ):
     # Function to display ticket voucher with all details in formatted manner.
     zone_names = {1: "Centrala Zone", 2: "Midtown Zone", 3: "Downtown Zone"}
+    current_time = datetime.now()
+    date_issued = f'Date issued: {current_time.strftime("%d-%m-%Y")} Time: {current_time.strftime("%H:%M:%S")}'
     clear_console()
     print("\n" + "=" * 40)
     print("TICKET VOUCHER")
     print("=" * 40)
+    print(date_issued)
     print(f"From: {zone_names[start_zone]} To: {zone_names[end_zone]}")
     print(f"Zones Travelled: {zones_travelled}")
     print("-" * 40)
-    print(f"Child Tickets: {child_tickets} - Total: {total_child_price}")
-    print(f"Adult Tickets: {adult_tickets} - Total: {total_adult_price}")
-    print(f"Senior Tickets: {senior_tickets} - Total: {total_senior_price}")
-    print(f"Student Tickets: {student_tickets} - Total: {total_student_price}")
+    print(f"Adult Tickets: {adult_tickets} - Total: {total_adult_price} Cents")
+    print(f"Child Tickets: {child_tickets} - Total: {total_child_price} Cents")
+    print(f"Senior Tickets: {senior_tickets} - Total: {total_senior_price} Cents")
+    print(f"Student Tickets: {student_tickets} - Total: {total_student_price} Cents")
     print("-" * 40)
-    print(f"TOTAL PRICE: {total_price}")
+    print(f"TOTAL PRICE: {total_price} Cents")
     print("=" * 40 + "\n")
 
 
