@@ -1,6 +1,9 @@
 import os
 from datetime import datetime
 
+# Trainstation Ticketing System - For ATHE level 4 computing diploma Unit 5
+# Author : David Hurrell
+
 
 def clear_console():
     # Clear the console based on the operating system.
@@ -58,6 +61,7 @@ def display_station():
     midtown_zone_stations.sort()
     downtown_zone_stations.sort()
     print("=" * 50)
+    # Print the header.
     print(
         header[0].ljust(15)
         + "|  "
@@ -66,6 +70,7 @@ def display_station():
         + (header[2].ljust(20))
     )
     print("-" * 50)
+    # Calculate the length of the longest station list.
     find_longest_station_list = max(
         len(central_zone_stations),
         len(midtown_zone_stations),
@@ -85,11 +90,11 @@ def display_station():
             downtown_zone_stations[num] if num < len(downtown_zone_stations) else ""
         )
         print(
-            str(central_list).ljust(15)
+            central_list.ljust(15)
             + "|  "
-            + str(midtown_list).ljust(15)
+            + midtown_list.ljust(15)
             + "|  "
-            + str(downtown_stations).ljust(15)
+            + downtown_stations.ljust(15)
         )
     print("-" * 50)
 
@@ -100,6 +105,7 @@ def get_start_zone():
     # Prompt user to select starting zone. Validate input. Return selected zone.
     zones = [(1, "Centrala Zone"), (2, "Midtown Zone"), (3, "Downtown Zone")]
     print("Select your starting zone:")
+
     for zone in zones:
         print(f"{zone[0]}:  {zone[1]}")
     while True:
@@ -114,6 +120,19 @@ def get_end_zone():
     # Prompt user to select destination zone. Validate input. Return selected zone.
     zones = [(1, "Centrala Zone"), (2, "Midtown Zone"), (3, "Downtown Zone")]
     print("Select your destination zone:")
+    for zone in zones:
+        print(f"{zone[0]}:  {zone[1]}")
+    while True:
+        selected_zone = input("Please select (1,2,3): ").strip()
+        if selected_zone in ["1", "2", "3"]:
+            return int(selected_zone)
+        else:
+            print("Invalid choice. Please enter 1,2 or 3.")
+
+
+def get_zones(prompt):
+    zones = [(1, "Centrala Zone"), (2, "Midtown Zone"), (3, "Downtown Zone")]
+    print("\n" + prompt)
     for zone in zones:
         print(f"{zone[0]}:  {zone[1]}")
     while True:
@@ -162,19 +181,14 @@ def select_ticket_menu():
         if selected_option not in ["1", "2", "3", "4", "5"]:
             print("Invalid choice. Please enter 1,2,3,4 or 5.")
         else:
-
             if selected_option == "1":
                 adult_tickets = get_tickets("adult")
-            # print("Please select another ticket type or press 5 to continue.")
             elif selected_option == "2":
                 child_tickets = get_tickets("child")
-            # print("Please select another ticket type or press 5 to continue.")
             elif selected_option == "3":
                 senior_tickets = get_tickets("senior")
-            # print("Please select another ticket type or press 5 to continue.")
             elif selected_option == "4":
                 student_tickets = get_tickets("student")
-            # print("Please select another ticket type or press 5 to continue.")
             elif selected_option == "5":
                 if (
                     child_tickets + adult_tickets + senior_tickets + student_tickets
@@ -182,7 +196,8 @@ def select_ticket_menu():
                     print("You must select at least one ticket before continuing.")
                 else:
                     break
-        print("Please select another ticket type or press 5 to continue.")
+            if selected_option in ["1", "2", "3", "4"]:
+                print("Please select another ticket type or press 5 to continue.")
 
     return (child_tickets, adult_tickets, senior_tickets, student_tickets)
 
@@ -238,10 +253,11 @@ def display_ticket_voucher(
     total_price,
     zones_travelled,
 ):
-    # Function to display ticket voucher with all details in formatted manner.
+    # Function to display ticket voucher including total cost, amount of passengers and date of issue.
     zone_names = {1: "Centrala Zone", 2: "Midtown Zone", 3: "Downtown Zone"}
     current_time = datetime.now()
     date_issued = f'Date issued: {current_time.strftime("%d-%m-%Y")} Time: {current_time.strftime("%H:%M:%S")}'
+    total_passengers = adult_tickets + child_tickets + senior_tickets + student_tickets
     clear_console()
     print("\n" + "=" * 40)
     print("TICKET VOUCHER")
@@ -255,11 +271,14 @@ def display_ticket_voucher(
     print(f"Senior Tickets: {senior_tickets} - Total: {total_senior_price} Cents")
     print(f"Student Tickets: {student_tickets} - Total: {total_student_price} Cents")
     print("-" * 40)
+    print(f"Total Passengers: {total_passengers}")
+    print("-" * 40)
     print(f"TOTAL PRICE: {total_price} Cents")
     print("=" * 40 + "\n")
 
 
 def check_continue():
+    # Prompt user to make another purchase or exit. Validate input.
     while True:
         choice = (
             input("Would you like to make another purchase? (y/n): ").strip().lower()
@@ -271,13 +290,13 @@ def check_continue():
 
 
 def main():
+    # Main program loop.
     while True:
-        # Main program flow
         clear_console()
         display_station()
         # Get start and end zones
-        start_zone = get_start_zone()
-        end_zone = get_end_zone()
+        start_zone = get_zones("Select your starting zone:")
+        end_zone = get_zones("Select your destination zone:")
 
         # Get tickets required
         (child_tickets, adult_tickets, senior_tickets, student_tickets) = (
@@ -316,11 +335,13 @@ def main():
             total_price,
             zones_travelled,
         )
+        # Check if user wants to continue
         continue_choice = check_continue()
         if not continue_choice:
             print("Thank you for using the ticketing system. Goodbye!")
             break
 
 
+# Run the main program
 if __name__ == "__main__":
     main()
